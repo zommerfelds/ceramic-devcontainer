@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ceramic: active configuration",
+      "type": "ceramic",
+      "group": {
+        "isDefault": true,
+        "kind": "build"
+      },
+      "problemMatcher": [
+        "$haxe-absolute",
+        "$haxe",
+        "$haxe-error",
+        "$haxe-trace"
+      ],
+      "args": "active configuration"
+    },
+    {
+      "label": "webpack-dev-server: project/web",
+      "type": "shell",
+      "command": "npm install && npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "none",
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}

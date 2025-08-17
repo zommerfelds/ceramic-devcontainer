@@ -1,0 +1,11 @@
+{
+    "haxelib.executable": "../../home/codespace/ceramic/tools/haxelib",
+    "window.title": "${activeEditorShort} — myproject",
+    "search.exclude": {
+        "**/.git": true,
+        "**/node_modules": true,
+        "**/out": true,
+        "**/tmp": true
+    },
+    "haxe.executable": "../../home/codespace/ceramic/tools/haxe"
+}

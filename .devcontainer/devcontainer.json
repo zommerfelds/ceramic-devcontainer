@@ -1,0 +1,27 @@
+{
+  "name": "Development Container",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-json",
+        "nadako.vshaxe",
+        "jeremyfa.ceramic"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      }
+    }
+  },
+  "forwardPorts": [3000, 8000, 8080],
+  "postCreateCommand": "echo 'Container ready! Haxe and Ceramic installed.'",
+  "postStartCommand": "live-server project/web &",
+  "remoteUser": "codespace"
+}
