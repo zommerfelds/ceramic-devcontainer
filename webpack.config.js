@@ -21,8 +21,8 @@ module.exports = {
       directory: path.join(__dirname, "project/web"),
     },
     watchFiles: [
-      "project/web/*.html",
-      "project/web/*.js",
+      "project/web/index.html",
+      "project/web/myproject.js",
       "project/web/assets/**/*",
     ],
     port: 3000,
@@ -31,6 +31,11 @@ module.exports = {
     liveReload: true,
     host: "0.0.0.0",
     allowedHosts: "all",
+  },
+  watchOptions: {
+    poll: 300,
+    aggregateTimeout: 200, // Wait 200ms after the last change before rebuilding
+    ignored: /node_modules/,
   },
   plugins: [
     new HtmlWebpackPlugin({

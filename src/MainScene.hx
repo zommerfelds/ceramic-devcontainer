@@ -5,63 +5,46 @@ import ceramic.Color;
 import ceramic.Quad;
 import ceramic.Scene;
 
+using ceramic.VisualTransition;
+
 class MainScene extends Scene {
+	var quad:Quad;
 
-    var quad:Quad;
+	var quadStartX:Float = 0.0;
+	var quadStartY:Float = 0.0;
+	var pointerStartX:Float = 0.0;
+	var pointerStartY:Float = 0.0;
 
-    var quadStartX:Float = 0.0;
-    var quadStartY:Float = 0.0;
-    var pointerStartX:Float = 0.0;
-    var pointerStartY:Float = 0.0;
+	override function preload() {
+		assets.add(Images.HAXE_LOGO);
+	}
 
-    override function create() {
-        log.debug("hello from MainScene");
+	override function create() {
+		log.debug("hello from MainScene");
 
-        // Create and display a quad
-        quad = new Quad();
-        quad.anchor(0.5, 0.5);
-        quad.color = Color.GREEN;
-        quad.pos(screen.width * 0.5, screen.height * 0.5);
-        quad.size(64, 64);
-        add(quad);
+		quad = new Quad();
 
-        // Bind pointer down event
-        quad.onPointerDown(this, quadDown);
+		quad.texture = assets.texture(Images.HAXE_LOGO);
 
-    }
+		quad.anchor(0.5, 0.5);
+		quad.color = Color.fromRGBFloat(1, 1, 1);
+		quad.pos(screen.width * 0.5, screen.height * 0.5);
+		add(quad);
 
-    function quadDown(info:TouchInfo) {
+		// Bind pointer down event
+		quad.onPointerDown(this, handleLogoClick);
+	}
 
-        // Start dragging
-        quad.color = Color.RED;
-        quadStartX = quad.x;
-        quadStartY = quad.y;
-        pointerStartX = screen.pointerX;
-        pointerStartY = screen.pointerY;
-
-        // Follow movement from screen
-        screen.onPointerMove(this, quadMove);
-
-        // Stop dragging when releasing pointer
-        quad.oncePointerUp(this, quadUp);
-
-    }
-
-    function quadMove(info:TouchInfo) {
-
-        // Update quad position from pointer movement
-        quad.pos(
-            quadStartX + screen.pointerX - pointerStartX,
-            quadStartY + screen.pointerY - pointerStartY
-        );
-
-    }
-
-    function quadUp(info:TouchInfo) {
-
-        // Unbind move event
-        screen.offPointerMove(quadMove);
-        quad.color = Color.YELLOW;
-
-    }
+	function handleLogoClick(info:TouchInfo) {
+		// Use transition API to move the logo
+		// at a random position/scale/rotation
+		quad.transition(QUAD_EASE_IN_OUT, 0.4, quad -> {
+			quad.x = width * (0.1 + Math.random() * 0.8);
+			quad.y = height * (0.1 + Math.random() * 0.8);
+			quad.scaleX = 0.5 * (0.25 + 0.75 * Math.random());
+			quad.scaleY = quad.scaleX;
+			quad.rotation = 360 * Math.random();
+			quad.color = Color.fromRGBFloat(0.5 + 0.5 * Math.random(), 0.5 + 0.5 * Math.random(), 0.5 + 0.5 * Math.random());
+		});
+	}
 }
